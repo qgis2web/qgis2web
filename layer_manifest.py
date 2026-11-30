@@ -226,7 +226,7 @@ def raster_data_hash(layer, options=None):
     renderer = layer.renderer()
     header = {
         'sourceUri': source_uri,
-        'renderer': renderer.dump() if renderer else '',
+        'renderer': renderer.dump() if hasattr(renderer, 'dump') else (str(renderer.type()) if renderer else ''),
         'extent': layer.extent().toString(),
         'crs': layer.crs().authid(),
         'options': options or {},
