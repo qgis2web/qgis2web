@@ -223,10 +223,13 @@ def raster_data_hash(layer, options=None):
                         return None
                     pending.append(dependency)
 
-    renderer = layer.renderer()
+    from qgis.core import QgsMapLayerStyle
+
+    style = QgsMapLayerStyle()
+    style.readFromLayer(layer)
     header = {
         'sourceUri': source_uri,
-        'renderer': renderer.dump() if hasattr(renderer, 'dump') else (str(renderer.type()) if renderer else ''),
+        'style': style.xmlData(),
         'extent': layer.extent().toString(),
         'crs': layer.crs().authid(),
         'options': options or {},
